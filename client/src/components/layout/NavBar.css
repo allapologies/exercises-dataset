@@ -25,9 +25,30 @@
   color: var(--accent);
 }
 
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .navbar-links {
   display: flex;
   gap: 4px;
+}
+
+.navbar-language-select {
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.navbar-language-select:hover {
+  border-color: var(--accent);
 }
 
 .navbar-links a {
