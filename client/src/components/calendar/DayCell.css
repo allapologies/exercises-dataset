@@ -1,0 +1,72 @@
+.day-cell-link {
+  display: block;
+}
+
+.day-cell {
+  min-height: 84px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.12s ease;
+}
+
+.day-cell-link:hover .day-cell {
+  border-color: var(--accent);
+}
+
+.day-cell-outside {
+  background: var(--bg-app);
+  opacity: 0.5;
+}
+
+.day-cell-number {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+.day-cell-today .day-cell-number {
+  color: var(--accent);
+}
+
+.day-cell-workout {
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.day-cell-workout-label {
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-cell-pending {
+  background: var(--accent-soft);
+}
+.day-cell-pending .day-cell-workout-status {
+  color: var(--accent-dark);
+}
+
+.day-cell-completed {
+  background: var(--bg-muted);
+}
+.day-cell-completed .day-cell-workout-status {
+  color: var(--text-secondary);
+}
+
+.day-cell-skipped {
+  background: var(--warn-soft);
+}
+.day-cell-skipped .day-cell-workout-status {
+  color: var(--warn);
+}

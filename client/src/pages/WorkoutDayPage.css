@@ -1,0 +1,17 @@
+.workout-status-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.workout-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.workout-exercise-list {
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,7 @@
+.plan-form {
+  padding: 28px;
+}
+
+.plan-form .selector:last-of-type {
+  margin-bottom: 24px;
+}
