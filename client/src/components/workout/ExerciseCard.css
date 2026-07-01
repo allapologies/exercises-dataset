@@ -45,3 +45,12 @@
   flex-direction: column;
   gap: 6px;
 }
+
+.exercise-card-media {
+  display: block;
+  max-width: 320px;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
