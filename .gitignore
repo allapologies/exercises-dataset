@@ -3,3 +3,18 @@ __pycache__/
 .DS_Store
 .venv/
 *.zip
+
+# Node
+node_modules/
+dist/
+*.local
+
+# Workout planner app: SQLite DB is a local artifact, regenerated via `npm run seed`
+server/data/*.db
+server/data/*.db-journal
+server/data/*.db-wal
+server/data/*.db-shm
+
+# Env files
+.env
+.env.local

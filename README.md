@@ -43,6 +43,7 @@ The associated **media (images & animation GIFs) is _not_ included** in this rep
 
 - [Data Source & Attribution](#-data-source--attribution)
 - [Overview](#-overview)
+- [Workout Planner App](#-workout-planner-app)
 - [Interactive Browser & Developer Setup](#-interactive-browser--developer-setup)
 - [File Structure](#-file-structure)
 - [Statistics](#-statistics)
@@ -75,6 +76,23 @@ Each exercise entry contains:
 | Instructions | Step-by-step instructions for each exercise |
 | Available Languages | 🇬🇧 English · 🇪🇸 Spanish · 🇮🇹 Italian · 🇹🇷 Turkish · 🇷🇺 Russian · 🇨🇳 Chinese |
 | Media ID | Reference id of the original ExerciseDB media (the media itself is **not** bundled — see [notice](#-notice--exercise-media-is-not-included)) |
+
+---
+
+## 🏋️ Workout Planner App
+
+A full personal workout-planning app built on top of this dataset lives in `server/` (Express +
+TypeScript API + SQLite) and `client/` (React + TypeScript, Vite). Pick your goals, available
+equipment, and days per week to generate a weekly workout split, see it laid out on a calendar,
+and mark workouts complete or skipped as you go. Single user, no login required.
+
+```bash
+npm run install:all   # installs server/ and client/ dependencies
+npm run seed          # imports all 1,324 exercises into a local SQLite DB
+npm run dev           # runs the API (:3001) and the Vite dev server (:5173)
+```
+
+Then open `http://localhost:5173`. See `server/src` and `client/src` for the implementation.
 
 ---
 
