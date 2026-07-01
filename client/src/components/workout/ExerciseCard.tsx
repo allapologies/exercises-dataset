@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { PlanExerciseItem } from "../../api/types";
+import { useLanguage } from "../../context/LanguageContext";
 import { useExercise } from "../../hooks/useExercises";
 import "./ExerciseCard.css";
 
@@ -14,6 +15,10 @@ interface ExerciseCardProps {
 export function ExerciseCard({ item }: ExerciseCardProps) {
   const [expanded, setExpanded] = useState(false);
   const { data: exercise } = useExercise(expanded ? item.exerciseId : undefined);
+  const { language } = useLanguage();
+
+  const steps = exercise ? exercise.steps[language] ?? exercise.steps.en : undefined;
+  const instructions = exercise ? exercise.instructions[language] ?? exercise.instructions.en : undefined;
 
   return (
     <div className="exercise-card card">
@@ -33,14 +38,14 @@ export function ExerciseCard({ item }: ExerciseCardProps) {
       {expanded && (
         <div className="exercise-card-body">
           {!exercise && <p className="field-hint">Loading instructions...</p>}
-          {exercise && exercise.steps.en && exercise.steps.en.length > 0 ? (
+          {exercise && steps && steps.length > 0 ? (
             <ol className="exercise-steps">
-              {exercise.steps.en.map((step, idx) => (
+              {steps.map((step, idx) => (
                 <li key={idx}>{step}</li>
               ))}
             </ol>
           ) : exercise ? (
-            <p>{exercise.instructions.en}</p>
+            <p>{instructions}</p>
           ) : null}
         </div>
       )}
